@@ -11,45 +11,45 @@ class Venda:
         self.setId_C(id_cliente)
         
     def getId(self):
-        return self._id
+        return self.__id
     def setId(self,id):
-        if not id or id<=0:
+        if id is None or id<0:
             raise ValueError("O ID precisa ser um número maior que 0!")
-        self._id=id
+        self.__id=id
     
     def getD(self):
-        return self._d
+        return self.__d
     def setD(self,data):
         if not data:
             raise ValueError("A data não pode ser vazia!")
         if isinstance(data,datetime.datetime):
-            self._d=data
+            self.__d=data
         else:
             try:
-                self._d=datetime.datetime.strptime(data,"%d/%m/%Y")
+                self.__d=datetime.datetime.strptime(data,"%d/%m/%Y")
             except(ValueError,TypeError):
                 raise ValueError("Data Inválida! Digite no formato DD/MM/AAAA")
 
     def getC(self):
-        return self._c
+        return self.__c
     def setC(self,carrinho):
         if not isinstance(carrinho,bool):
             raise ValueError("O carrinho precisa ser True ou False!")
-        self._c=carrinho
+        self.__c=carrinho
     
     def getT(self):
-        return self._t
+        return self.__t
     def setT(self,total):
         if total is None or total<0:
             raise ValueError("O total não pode ser menor que 0!")
-        self._t=total
+        self.__t=total
 
     def getId_C(self):
-        return self._id_c
+        return self.__id_c
     def setId_C(self,id_cliente):
         if id_cliente is not None and id_cliente<0:
             raise ValueError("O ID do cliente não pode ser negativo!")
-        self._id_c=id_cliente
+        self.__id_c=id_cliente
     
     def __str__(self):
         data_f=self.getD().strftime("%d/%m/%Y") if self.getD() else ""
@@ -57,11 +57,11 @@ class Venda:
     
     def to_json(self):
         return {
-            "id": self._id,
-            "data": self._d.strftime("%d/%m/%Y") if self._d else None,
-            "carrinho": self._c,
-            "total": self._t,
-            "id_cliente": self._id_c
+            "id": self.__id,
+            "data": self.__d.strftime("%d/%m/%Y") if self.__d else None,
+            "carrinho": self.__c,
+            "total": self.__t,
+            "id_cliente": self.__id_c
         }
 
     @staticmethod

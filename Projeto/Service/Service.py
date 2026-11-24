@@ -7,8 +7,8 @@ from Model.DAO.produtoDAO import ProdutoDAO
 
 class Service:
     @staticmethod
-    def Cliente_Inserir(nome, email, fone):
-        c = Cliente(0, nome, email, fone)
+    def Cliente_Inserir(nome, email, fone,senha):
+        c = Cliente(0, nome, email, fone,senha)
         ClienteDAO.Inserir(c)
 
     @staticmethod
@@ -20,14 +20,15 @@ class Service:
         return ClienteDAO.Listar_id(id)
 
     @staticmethod
-    def Cliente_Atualizar(id,nome,email,fone):
-        c = Cliente(id, nome, email, fone)
+    def Cliente_Atualizar(id,nome,email,fone,senha):
+        c = Cliente(id, nome, email, fone,senha)
         ClienteDAO.Atualizar(c)
 
     @staticmethod
     def Cliente_Excluir(id):
-        c = Cliente(id, "", "", "")
-        ClienteDAO.Excluir(c)
+        c = ClienteDAO.Listar_id(id)
+        if c is not None:
+            ClienteDAO.Excluir(c)
 
     @staticmethod
     def Categoria_Inserir(descricao):
@@ -49,8 +50,9 @@ class Service:
 
     @staticmethod
     def Categoria_Excluir(id):
-        c = Categoria(id, "")
-        CategoriaDAO.Excluir(c)
+        c = CategoriaDAO.Listar_id(id)
+        if c is not None:
+            CategoriaDAO.Excluir(c)
 
     @staticmethod
     def Produto_Inserir(descricao, preco, estoque, idCategoria):
@@ -72,12 +74,26 @@ class Service:
 
     @staticmethod
     def Produto_Excluir(id):
-        p = Produto(id, "", 0.0, 0, 0)
-        ProdutoDAO.Excluir(p)
+        p = ProdutoDAO.Listar_id(id)
+        if p is not None:
+            ProdutoDAO.Excluir(p)
 
     @staticmethod
     def Produto_Reajustar(percentual):
         for p in ProdutoDAO.Listar():
-            novo_preco = p.get_preco() * (1 + percentual / 100)
-            p.set_preco(novo_preco)
+            novo_preco = p.getPreco() * (1 + percentual / 100)
+            p.setPreco(novo_preco)
             ProdutoDAO.Atualizar(p)
+
+    @staticmethod
+    def Cliente_criar_Admin():
+        for c in Service.Cliente_Listar():
+            if c.getEmail()=="admin": return
+        Service.Cliente_Inserir("admin", "admin","fone","1234")   
+
+    @staticmethod
+    def Cliente_Autenticar(email,senha):
+        for c in Service.Cliente_Listar():
+            if c.getEmail()==email and c.getSenha()==senha:
+                return {"id": c.getId(), "nome": c.getNome()}
+        return None     

@@ -35,6 +35,8 @@ class Cliente:
         return self.__fone    
     
     def setSenha(self,senha):
+        if not senha:
+            raise ValueError("A senha não pode ser vazia!")
         self.__senha=senha
     def getSenha(self):
         return self.__senha    

@@ -1,5 +1,5 @@
 import streamlit as st
-from Service import Service
+from Service.Service import Service
 import time
 
 class AbrirContaUI:

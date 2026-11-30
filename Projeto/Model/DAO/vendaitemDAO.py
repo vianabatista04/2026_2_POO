@@ -3,23 +3,28 @@ from Model.Comercio.vendaitem import VendaItem
 
 class VendaItemDAO:
     _arquivo= "vendaitens.json"
-    _objetos=[]
+    __objetos=[]
     
     @classmethod
     def Inserir(cls,obj):
         cls.Abrir()
-        cls._objetos.append(obj)
+        id=0
+        for aux in cls.__objetos:
+            if aux.getId()>id:
+                id=aux.getId()
+        obj.setId(id+1)
+        cls.__objetos.append(obj)
         cls.Salvar()
     
     @classmethod
     def Listar(cls):
         cls.Abrir()
-        return cls._objetos
+        return cls.__objetos
     
     @classmethod
     def Listar_id(cls,id):
         cls.Abrir()
-        for objeto in cls._objetos:
+        for objeto in cls.__objetos:
             if objeto.getId() == id:
                 return objeto
         return None
@@ -38,23 +43,23 @@ class VendaItemDAO:
     def Excluir(cls,obj): 
         item_existente=cls.Listar_id(obj.getId())
         if item_existente:
-            cls._objetos.remove(item_existente)
+            cls.__objetos.remove(item_existente)
             cls.Salvar()
 
     @classmethod
     def Abrir(cls):
-        cls._objetos=[]
+        cls.__objetos=[]
         try:
             with open(cls._arquivo, mode="r", encoding="utf-8")as arquivo:
                 vendaitens_json=json.load(arquivo)
                 for obj in vendaitens_json:
                     c=VendaItem.from_json(obj)
-                    cls._objetos.append(c)
+                    cls.__objetos.append(c)
         except FileNotFoundError:
             pass
 
     @classmethod
     def Salvar(cls):
         with open(cls._arquivo, mode="w", encoding="utf-8") as arquivo:
-            dados=[vendaitens.to_json() for vendaitens in cls._objetos]
+            dados=[vendaitens.to_json() for vendaitens in cls.__objetos]
             json.dump(dados, arquivo, indent=4, ensure_ascii=False)

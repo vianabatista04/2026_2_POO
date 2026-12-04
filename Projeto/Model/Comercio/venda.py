@@ -23,12 +23,19 @@ class Venda:
         if not data:
             raise ValueError("A data não pode ser vazia!")
         if isinstance(data,datetime.datetime):
-            self.__d=data
-        else:
+            data_convertida=data.date()
+        elif isinstance(data,datetime.date):
+            data_convertida=data
+        elif isinstance(data,str) and data.strip()!="":
             try:
-                self.__d=datetime.datetime.strptime(data,"%d/%m/%Y")
-            except(ValueError,TypeError):
+                data_convertida=datetime.datetime.strptime(data.strip(),"%d/%m/%Y").date()
+            except(ValueError):
                 raise ValueError("Data Inválida! Digite no formato DD/MM/AAAA")
+        else:
+            raise TypeError("Formato de dado inválido para data.")
+        if data_convertida>datetime.date.today():
+            raise ValueError("A data não pode ser futura!")
+        self.__d=data_convertida
 
     def getC(self):
         return self.__c
@@ -58,7 +65,7 @@ class Venda:
     def to_json(self):
         return {
             "id": self.__id,
-            "data": self.__d.strftime("%d/%m/%Y") if self.__d else None,
+            "data": self.__d.strftime("%d/%m/%Y"),
             "carrinho": self.__c,
             "total": self.__t,
             "id_cliente": self.__id_c

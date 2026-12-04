@@ -4,7 +4,7 @@ from Service.Service import Service
 class ListarVendasUI:
     def main():
         st.header("Vendas Realizadas")
-        vendas=Service.Venda_listar_todas()
+        vendas=Service.Admin_Listar_Vendas()
         if not vendas:
             st.info("Nenhuma venda realizada até o momento")
             return

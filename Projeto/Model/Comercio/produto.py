@@ -16,14 +16,14 @@ class Produto:
     def getDesc(self):
         return self.__desc
     def setDesc(self,descricao):
-        if not descricao :
+        if not descricao or descricao.strip()=="" :
             raise ValueError("A descrição não pode ser vazia!")
         self.__desc=descricao
 
     def getPreco(self):
         return self.__p
     def setPreco(self,preco):
-        if not preco or preco<=0:
+        if preco is None or preco<=0:
             raise ValueError("O preço precisa ser um número maior que 0!")
         self.__p=preco
     

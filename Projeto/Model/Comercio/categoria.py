@@ -13,7 +13,7 @@ class Categoria:
     def getDesc(self):
         return self.__desc
     def setDesc(self,descricao):
-        if not descricao :
+        if not descricao or descricao.strip()=="":
             raise ValueError("A descrição não pode ser vazia!")
         self.__desc=descricao
 

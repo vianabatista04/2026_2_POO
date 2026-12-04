@@ -16,14 +16,14 @@ class VendaItem:
     def getQtd(self):
         return self.__qtd
     def setQtd(self,qtd):
-        if not qtd or qtd<=0:
+        if qtd is None or qtd<=0:
             raise ValueError("A quantidade precisa ser maior que 0!")
         self.__qtd=qtd
 
     def getPreco(self):
         return self.__p
     def setPreco(self,preco):
-        if not preco or preco<=0:
+        if preco is None or preco<=0:
             raise ValueError("O preço não pode ser menor ou igual a 0!")
         self.__p=preco
     

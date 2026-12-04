@@ -6,7 +6,7 @@ class MinhasComprasUI:
     def main():
         st.header("Minhas Compras")
         id_cliente = st.session_state["usuario_id"] 
-        compras = Service.Venda_listar_minhas_compras(id_cliente)
+        compras = Service.Cliente_Listar_Compras(id_cliente)
         if not compras:
             st.info("Você ainda não realizou nenhuma compra.")
             return

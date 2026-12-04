@@ -36,18 +36,20 @@ class ManterClienteUI:
                 st.error(erro)   
     
     def Atualizar():
-        clientes=Service.Cliente_Listar()
-        if len(clientes)==0: st.write("Nenhum cliente cadastrado")
+        clientes = Service.Cliente_Listar()
+        if len(clientes) == 0:
+            st.write("Nenhum cliente cadastrado")
         else:
-            op=st.selectbox("Atualização de Clientes", clientes, key="sb_atualizar_cliente")
-            nome=st.text_input("Informe o novo nome",op.getNome())
-            email=st.text_input("Informe o novo email",op.getEmail())
-            fone=st.text_input("Informe o novo telefone",op.getFone())
-            senha=st.text_input("Informe a nova senha",op.getSenha(),type="password")
+            op = st.selectbox("Atualização de Clientes", clientes, key="sb_atualizar_cliente")
+            eh_admin = (op.getEmail() == "admin")
+            nome = st.text_input("Informe o novo nome", op.getNome())
+            email = st.text_input("Informe o novo email", op.getEmail(), disabled=eh_admin)
+            fone = st.text_input("Informe o novo telefone", op.getFone())
+            senha = st.text_input("Informe a nova senha", op.getSenha(), type="password")
             if st.button("Atualizar"):
                 try:    
-                    id=op.getId()
-                    Service.Cliente_Atualizar(id,nome,email,fone,senha)
+                    id = op.getId()
+                    Service.Cliente_Atualizar(id, nome, email, fone, senha)
                     st.success("Cliente atualizado com sucesso ")
                     time.sleep(2)
                     st.rerun()

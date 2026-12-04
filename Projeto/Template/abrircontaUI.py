@@ -3,6 +3,7 @@ from Service.Service import Service
 import time
 
 class AbrirContaUI:
+    @staticmethod
     def main():
         st.header("Abrir Conta no Sistema")
         nome=st.text_input("Informe o nome")

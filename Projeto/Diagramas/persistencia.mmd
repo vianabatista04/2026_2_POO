@@ -1,0 +1,66 @@
+classDiagram
+    class DAO {
+        <<abstract>>
+        #str _arquivo$
+        #list _objetos$
+        +Inserir(obj) void$
+        +Listar() list$
+        +Listar_id(id) object$
+        +Atualizar(obj) void$
+        +Excluir(obj) void$
+        +Salvar() void$
+        +Abrir()* void$
+    }
+
+    class CategoriaDAO {
+        #str _arquivo$
+        #list _objetos$
+        +Abrir() void$
+    }
+
+    class ClienteDAO {
+        #str _arquivo$
+        #list _objetos$
+        +Abrir() void$
+    }
+
+    class ProdutoDAO {
+        #str _arquivo$
+        #list _objetos$
+        +Abrir() void$
+    }
+
+    class VendaDAO {
+        #str _arquivo$
+        #list _objetos$
+        +Abrir() void$
+    }
+
+    class VendaItemDAO {
+        #str _arquivo$
+        #list _objetos$
+        +Abrir() void$
+    }
+
+    class Categoria
+    class Cliente
+    class Produto
+    class Venda
+    class VendaItem
+
+    DAO <|-- CategoriaDAO
+    DAO <|-- ClienteDAO
+    DAO <|-- ProdutoDAO
+    DAO <|-- VendaDAO
+    DAO <|-- VendaItemDAO
+
+    CategoriaDAO ..> Categoria : persiste
+    ClienteDAO ..> Cliente : persiste
+    ProdutoDAO ..> Produto : persiste
+    VendaDAO ..> Venda : persiste
+    VendaItemDAO ..> VendaItem : persiste
+
+%% Como visualizar este diagrama no VS Code:
+%% 1. Instale a extensão "Mermaid Preview"
+%% 2. Com este arquivo aberto, pressione Cmd + Shift + P (Mac) ou Ctrl + Shift + P (Windows/Linux)
+%% 3. Digite e selecione: Mermaid: Preview Diagram

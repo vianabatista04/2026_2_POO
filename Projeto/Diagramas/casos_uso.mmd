@@ -1,0 +1,62 @@
+
+flowchart LR
+
+    subgraph Sistema["SISTEMA DE COMÉRCIO ELETRÔNICO"]
+        direction LR
+
+        subgraph ADM["ADMINISTRADOR"]
+            direction TB
+            A["🧍 Administrador"]
+            A --- A1([Manter cadastro de clientes])
+            A --- A2([Manter cadastro de categorias])
+            A --- A3([Manter cadastro de produtos])
+            A --- A4([Reajustar preços])
+            A --- A5([Manter cadastro de entregadores])
+            A --- A6([Listar vendas])
+            A --- A7([Distribuir entregas])
+        end
+
+        subgraph CLI["CLIENTE"]
+            direction TB
+            C["🧍 Cliente"]
+            C --- C1([Listar produtos])
+            C --- C2([Inserir produto no carrinho])
+            C --- C3([Visualizar carrinho])
+            C --- C4([Comprar carrinho])
+            C --- C5([Listar minhas compras])
+            C --- C6([Visualizar perfil])
+        end
+
+        subgraph ENT["ENTREGADOR"]
+            direction TB
+            E["🧍 Entregador"]
+            E --- E1([Visualizar minhas entregas])
+            E --- E2([Confirmar entrega])
+            E --- E3([Visualizar perfil])
+        end
+
+        subgraph VIS["VISITANTE"]
+            direction TB
+            V["🧍 Visitante"]
+            V --- V1([Entrar no sistema])
+            V --- V2([Abrir conta de cliente])
+            V --- V3([Abrir conta de entregador])
+        end
+    end
+
+    classDef ator fill:#ffffff,stroke:#333,color:#111,stroke-width:2px
+    classDef caso fill:#fff2b2,stroke:#555,color:#111,stroke-width:1px
+
+    class A,C,E,V ator
+    class A1,A2,A3,A4,A5,A6,A7,C1,C2,C3,C4,C5,C6,E1,E2,E3,V1,V2,V3 caso
+
+    style Sistema fill:#ffffff,stroke:#333,stroke-width:2px
+    style ADM fill:#f5f5f5,stroke:#888
+    style CLI fill:#f5f5f5,stroke:#888
+    style ENT fill:#f5f5f5,stroke:#888
+    style VIS fill:#f5f5f5,stroke:#888
+
+%% Como visualizar este diagrama no VS Code:
+%% 1. Instale a extensão "Mermaid Preview"
+%% 2. Com este arquivo aberto, pressione Cmd + Shift + P (Mac) ou Ctrl + Shift + P (Windows/Linux)
+%% 3. Digite e selecione: Mermaid: Preview Diagram

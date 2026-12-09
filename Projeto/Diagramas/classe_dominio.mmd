@@ -1,0 +1,47 @@
+
+flowchart LR
+
+    subgraph Pessoas["PESSOAS"]
+        direction TB
+        CLI["CLIENTE<br/>────────────<br/>- id: int<br/>- nome: str<br/>- email: str<br/>- fone: str<br/>- senha: str"]
+        ENT["ENTREGADOR<br/>────────────<br/>- id: int<br/>- nome: str<br/>- email: str<br/>- fone: str<br/>- senha: str"]
+    end
+
+    subgraph Vendas["VENDAS"]
+        direction TB
+        VEN["VENDA<br/>────────────<br/>- id: int<br/>- data: str<br/>- carrinho: bool<br/>- total: float<br/>- id_cliente: int<br/>- id_entregador: int<br/>- situacao: str"]
+
+        VI["VENDA ITEM<br/>────────────<br/>- id: int<br/>- qtd: int<br/>- preco: float<br/>- id_venda: int<br/>- id_produto: int"]
+    end
+
+    subgraph Catalogo["CATÁLOGO E AVALIAÇÕES"]
+        direction TB
+        CAT["CATEGORIA<br/>────────────<br/>- id: int<br/>- descricao: str"]
+
+        PRO["PRODUTO<br/>────────────<br/>- id: int<br/>- descricao: str<br/>- preco: float<br/>- estoque: int<br/>- id_categoria: int<br/>- imagem: str"]
+
+        AV["AVALIAÇÃO<br/>────────────<br/>- id: int<br/>- nota: int<br/>- comentario: str<br/>- id_cliente: int<br/>- id_produto: int"]
+    end
+
+    CLI -->|"1 realiza 0..*"| VEN
+    ENT -->|"0..1 entrega 0..*"| VEN
+
+    VEN -->|"1 possui 1..*"| VI
+    PRO -->|"1 compõe 0..*"| VI
+
+    CAT -->|"1 classifica 0..*"| PRO
+
+    CLI -->|"1 realiza 0..*"| AV
+    PRO -->|"1 recebe 0..*"| AV
+
+    classDef classe fill:#352629,stroke:#4285ff,color:#ffffff,stroke-width:2px
+    class CLI,ENT,VEN,VI,CAT,PRO,AV classe
+
+    style Pessoas fill:#eeeeee,stroke:#999,color:#222
+    style Vendas fill:#eeeeee,stroke:#999,color:#222
+    style Catalogo fill:#eeeeee,stroke:#999,color:#222
+
+%% Como visualizar este diagrama no VS Code:
+%% 1. Instale a extensão "Mermaid Preview"
+%% 2. Com este arquivo aberto, pressione Cmd + Shift + P (Mac) ou Ctrl + Shift + P (Windows/Linux)
+%% 3. Digite e selecione: Mermaid: Preview Diagram

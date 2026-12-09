@@ -1,7 +1,7 @@
 import datetime
 
 class Venda:
-    def __init__(self,id,data=None,carrinho=True,total=0.0,id_cliente=0):
+    def __init__(self,id,data=None,carrinho=True,total=0.0,id_cliente=0,id_entregador=0,situacao="Pedido realizado"):
         self.setId(id)
         if data is None: 
             data=datetime.datetime.now().strftime("%d/%m/%Y")
@@ -9,12 +9,14 @@ class Venda:
         self.setC(carrinho)
         self.setT(total)
         self.setId_C(id_cliente)
+        self.setId_E(id_entregador)
+        self.setSituacao(situacao)
         
     def getId(self):
         return self.__id
     def setId(self,id):
         if id is None or id<0:
-            raise ValueError("O ID precisa ser um número maior que 0!")
+            raise ValueError("O ID não pode ser negativo!")
         self.__id=id
     
     def getD(self):
@@ -58,9 +60,24 @@ class Venda:
             raise ValueError("O ID do cliente não pode ser negativo!")
         self.__id_c=id_cliente
     
+    def getId_E(self):
+        return self.__id_e
+    def setId_E(self,id_entregador):
+        if id_entregador is not None and id_entregador<0:
+            raise ValueError("O ID do entregador não pode ser negativo!")
+        self.__id_e=id_entregador if id_entregador is not None else 0
+
+    def getSituacao(self):
+        return self.__s
+    def setSituacao(self,situacao):
+        situacao_validas=["Pedido realizado", "Pedido enviado", "Pedido entregue"]
+        if situacao not in situacao_validas:
+            raise ValueError(f"Situação Inválida! Escolha entre: {', '.join(situacao_validas)}")
+        self.__s=situacao
+    
     def __str__(self):
         data_f=self.getD().strftime("%d/%m/%Y") if self.getD() else ""
-        return f"ID: {self.getId()} | Data: {data_f} | Carrinho: {self.getC()} | Total: {self.getT()} | Cliente: {self.getId_C()}"
+        return f"ID: {self.getId()} | Data: {data_f} | Total: {self.getT()} | Situação: {self.getSituacao()}"
     
     def to_json(self):
         return {
@@ -68,14 +85,19 @@ class Venda:
             "data": self.__d.strftime("%d/%m/%Y"),
             "carrinho": self.__c,
             "total": self.__t,
-            "id_cliente": self.__id_c
+            "id_cliente": self.__id_c,
+            "id_entregador": self.__id_e,
+            "situacao": self.__s
         }
 
     @staticmethod
     def from_json(dic):
-        v=Venda(dic["id"])
-        v.setD(dic["data"])
-        v.setC(dic["carrinho"])
-        v.setT(dic["total"])
-        v.setId_C(dic.get("id_cliente",0))
-        return v
+        return Venda(
+            dic["id"],
+            dic["data"],
+            dic["carrinho"],
+            dic["total"],
+            dic.get("id_cliente", 0),
+            dic.get("id_entregador", 0),
+            dic.get("situacao", "Pedido realizado")
+        )

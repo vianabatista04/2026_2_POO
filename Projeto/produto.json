@@ -1,0 +1,18 @@
+[
+    {
+        "id": 2,
+        "descricao": "Monitor Portátil 14.9\"",
+        "preco": 479.99,
+        "estoque": 5,
+        "id_categoria": 1,
+        "imagem": ""
+    },
+    {
+        "id": 1,
+        "descricao": "Notebook 2 em 1 Intel Celeron",
+        "preco": 1949.99,
+        "estoque": 5,
+        "id_categoria": 1,
+        "imagem": ""
+    }
+]

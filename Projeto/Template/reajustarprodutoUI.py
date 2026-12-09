@@ -4,10 +4,12 @@ import time
 from Service.Service import Service
 
 class ReajustarProdutoUI:
+    @staticmethod    
     def main():
         st.header("Reajuste de Produtos")
         ReajustarProdutoUI.Reajustar()
 
+    @staticmethod
     def Reajustar():
         produtos=Service.Produto_Listar()
         if len(produtos)==0:

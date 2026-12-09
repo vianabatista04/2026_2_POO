@@ -10,15 +10,15 @@ class VendaItem:
         return self.__id
     def setId(self,id):
         if id is None or id<0:
-            raise ValueError("O ID precisa ser maior que 0!")
+            raise ValueError("O ID não pode ser negativo!")
         self.__id=id
     
     def getQtd(self):
         return self.__qtd
     def setQtd(self,qtd):
-        if qtd is None or qtd<=0:
-            raise ValueError("A quantidade precisa ser maior que 0!")
-        self.__qtd=qtd
+        if not isinstance(qtd, int) or isinstance(qtd, bool) or qtd <= 0:
+            raise ValueError("A quantidade precisa ser um número inteiro maior que 0!")
+        self.__qtd = qtd
 
     def getPreco(self):
         return self.__p
@@ -55,7 +55,10 @@ class VendaItem:
 
     @staticmethod
     def from_json(dic):
-        vi=VendaItem(dic["id"],dic["qtd"], dic["preco"])
-        vi.setId_V(dic.get("id_venda",0))
-        vi.setId_P(dic.get("id_produto",0))
-        return vi
+        return VendaItem(
+            dic["id"],
+            dic["qtd"],
+            dic["preco"],
+            dic.get("id_venda", 0),
+            dic.get("id_produto", 0)
+        )

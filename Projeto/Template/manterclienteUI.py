@@ -4,6 +4,7 @@ import time
 from Service.Service import Service
 
 class ManterClienteUI:
+    @staticmethod    
     def main():
         st.header("Cadastro de Clientes")
         tab1,tab2,tab3,tab4=st.tabs(["Listar","Inserir","Atualizar","Excluir"])
@@ -12,6 +13,7 @@ class ManterClienteUI:
         with tab3:ManterClienteUI.Atualizar()
         with tab4:ManterClienteUI.Excluir()
 
+    @staticmethod
     def Listar():
         clientes=Service.Cliente_Listar()
         if len(clientes)==0: st.write("Nenhum cliente cadastrado")
@@ -20,12 +22,13 @@ class ManterClienteUI:
             for obj in clientes: list_dic.append(obj.to_json())
             df=pd.DataFrame(list_dic)
             st.dataframe(df)
-    
+
+    @staticmethod    
     def Inserir():
         nome=st.text_input("Informe o nome")
         email=st.text_input("Informe o email")
         fone=st.text_input("Informe o telefone")
-        senha=st.text_input("Informe a senha")
+        senha=st.text_input("Informe a senha", type="password")
         if st.button("Inserir"):
             try:
                 Service.Cliente_Inserir(nome,email,fone,senha)
@@ -34,7 +37,8 @@ class ManterClienteUI:
                 st.rerun()
             except ValueError as erro:
                 st.error(erro)   
-    
+
+    @staticmethod    
     def Atualizar():
         clientes = Service.Cliente_Listar()
         if len(clientes) == 0:
@@ -55,7 +59,8 @@ class ManterClienteUI:
                     st.rerun()
                 except ValueError as erro:
                     st.error(erro)   
-
+    
+    @staticmethod
     def Excluir():
         clientes=Service.Cliente_Listar()
         if len(clientes)==0: st.write("Nenhum cliente cadastrado")

@@ -19,7 +19,7 @@ class DAO(ABC):
     @classmethod
     def Listar(cls):
         cls.Abrir()
-        return cls._objetos
+        return cls._objetos.copy()
 
     @classmethod
     def Listar_id(cls, id):
